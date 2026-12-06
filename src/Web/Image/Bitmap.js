@@ -51,6 +51,12 @@ export function rasterize(size) {
   };
 }
 
+export function transferFromCanvas(canvas) {
+  return function () {
+    return canvas.transferToImageBitmap();
+  };
+}
+
 export function width(bitmap) {
   return function () {
     return bitmap.width;

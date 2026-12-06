@@ -6,6 +6,7 @@ module Web.Image.Bitmap
   , Rasterized
   , create
   , rasterize
+  , transferFromCanvas
   , width
   , height
   , close
@@ -14,7 +15,7 @@ module Web.Image.Bitmap
 
 import Data.Unit (Unit)
 import Effect (Effect)
-import Graphics.Canvas (CanvasImageSource)
+import Graphics.Canvas (CanvasElement, CanvasImageSource)
 import Promise (Promise)
 import Web.File.Blob (Blob)
 
@@ -42,6 +43,11 @@ foreign import rasterize
   :: { maximum :: Number }
   -> Blob
   -> Effect (Promise Rasterized)
+
+-- | Take an OffscreenCanvas's current pixels as a bitmap, leaving the canvas
+-- | blank and its size unchanged (`OffscreenCanvas.transferToImageBitmap`).
+-- | Throws for a canvas that is not an OffscreenCanvas.
+foreign import transferFromCanvas :: CanvasElement -> Effect ImageBitmap
 
 foreign import width :: ImageBitmap -> Effect Number
 foreign import height :: ImageBitmap -> Effect Number
