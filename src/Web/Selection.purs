@@ -7,6 +7,7 @@ module Web.Selection
   , rangeCount
   , rangeAt
   , selectedText
+  , selectAllChildren
   ) where
 
 import Prelude
@@ -16,6 +17,7 @@ import Data.Nullable (Nullable, toMaybe)
 import Effect (Effect)
 import Effect.Uncurried (EffectFn1, EffectFn2, runEffectFn1, runEffectFn2)
 import Web.HTML (Window)
+import Web.DOM (Node)
 import Web.Range (Range)
 
 foreign import data Selection :: Type
@@ -50,3 +52,9 @@ selectedText :: Selection -> Effect String
 selectedText = runEffectFn1 selectedTextImpl
 
 foreign import selectedTextImpl :: EffectFn1 Selection String
+
+-- | Selects everything inside the node, in place of what was selected.
+selectAllChildren :: Node -> Selection -> Effect Unit
+selectAllChildren node selection = runEffectFn2 selectAllChildrenImpl selection node
+
+foreign import selectAllChildrenImpl :: EffectFn2 Selection Node Unit
