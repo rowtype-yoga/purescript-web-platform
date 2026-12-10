@@ -6,6 +6,7 @@ module Web.DOM.Platform
   , innerHTML
   , setInnerHTML
   , isConnected
+  , clientRects
   , MediaQueryList
   , matchMedia
   , mediaQueryListToEventTarget
@@ -15,7 +16,7 @@ import Prelude
 
 import Effect (Effect)
 import Unsafe.Coerce (unsafeCoerce)
-import Web.DOM.Element (Element)
+import Web.DOM.Element (DOMRect, Element)
 import Web.DOM.Node (Node)
 import Web.Event.EventTarget (EventTarget)
 
@@ -31,4 +32,7 @@ foreign import setStyleProperty :: Element -> String -> String -> Effect Unit
 foreign import innerHTML :: Element -> Effect String
 foreign import setInnerHTML :: String -> Element -> Effect Unit
 foreign import isConnected :: Node -> Effect Boolean
+
+-- | The boxes the element takes in the viewport, one per line of an inline element: its client rects.
+foreign import clientRects :: Element -> Effect (Array DOMRect)
 foreign import matchMedia :: String -> Effect MediaQueryList

@@ -17,4 +17,5 @@ export const setStyleProperty = element => property => value => () => element.st
 export const innerHTML = element => () => element.innerHTML;
 export const setInnerHTML = html => element => () => { element.innerHTML = html; };
 export const isConnected = node => () => node.isConnected;
+export const clientRects = element => () => Array.from(element.getClientRects());
 export const matchMedia = query => () => window.matchMedia(query);

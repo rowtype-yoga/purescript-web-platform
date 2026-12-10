@@ -7,6 +7,7 @@ module Web.Range
   , endContainer
   , endOffset
   , getBoundingClientRect
+  , getClientRects
   ) where
 
 import Effect (Effect)
@@ -43,3 +44,9 @@ getBoundingClientRect :: Range -> Effect DOMRect
 getBoundingClientRect = runEffectFn1 getBoundingClientRectImpl
 
 foreign import getBoundingClientRectImpl :: EffectFn1 Range DOMRect
+
+-- | The boxes the range covers in the viewport, one per line it runs over.
+getClientRects :: Range -> Effect (Array DOMRect)
+getClientRects = runEffectFn1 getClientRectsImpl
+
+foreign import getClientRectsImpl :: EffectFn1 Range (Array DOMRect)
