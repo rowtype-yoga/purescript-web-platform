@@ -7,6 +7,7 @@ module Web.DOM.Platform
   , setInnerHTML
   , isConnected
   , clientRects
+  , computedStyleProperty
   , MediaQueryList
   , matchMedia
   , mediaQueryListToEventTarget
@@ -35,4 +36,6 @@ foreign import isConnected :: Node -> Effect Boolean
 
 -- | The boxes the element takes in the viewport, one per line of an inline element: its client rects.
 foreign import clientRects :: Element -> Effect (Array DOMRect)
+-- | A property of the element's computed style, as the browser resolved it (`getComputedStyle`).
+foreign import computedStyleProperty :: Element -> String -> Effect String
 foreign import matchMedia :: String -> Effect MediaQueryList

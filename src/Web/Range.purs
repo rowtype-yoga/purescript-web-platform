@@ -8,10 +8,15 @@ module Web.Range
   , endOffset
   , getBoundingClientRect
   , getClientRects
+  , newRange
+  , setStart
+  , setEnd
   ) where
 
+import Prelude (Unit)
+
 import Effect (Effect)
-import Effect.Uncurried (EffectFn1, runEffectFn1)
+import Effect.Uncurried (EffectFn1, EffectFn3, runEffectFn1, runEffectFn3)
 import Web.DOM (Node)
 import Web.DOM.Element (DOMRect)
 
@@ -50,3 +55,21 @@ getClientRects :: Range -> Effect (Array DOMRect)
 getClientRects = runEffectFn1 getClientRectsImpl
 
 foreign import getClientRectsImpl :: EffectFn1 Range (Array DOMRect)
+
+-- | A new range, collapsed at the start of the document.
+newRange :: Effect Range
+newRange = newRangeImpl
+
+foreign import newRangeImpl :: Effect Range
+
+-- | Starts the range in `node`, `offset` into it: UTF-16 units into a text node, children otherwise.
+setStart :: Node -> Int -> Range -> Effect Unit
+setStart node offset range = runEffectFn3 setStartImpl range node offset
+
+foreign import setStartImpl :: EffectFn3 Range Node Int Unit
+
+-- | Ends the range in `node`, `offset` into it: UTF-16 units into a text node, children otherwise.
+setEnd :: Node -> Int -> Range -> Effect Unit
+setEnd node offset range = runEffectFn3 setEndImpl range node offset
+
+foreign import setEndImpl :: EffectFn3 Range Node Int Unit
